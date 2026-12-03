@@ -405,12 +405,6 @@ const pillars = [
           </p>
           <div class="mt-5 flex flex-wrap gap-4 text-sm font-mono font-bold text-ink">
             <a
-              href={`tel:${SITE.phoneRaw}`}
-              class="rounded-xl border border-ink/20 bg-white/80 px-3 py-1.5 hover:bg-pop-yellow transition-colors"
-            >
-              📞 {SITE.phone}
-            </a>
-            <a
               href={`mailto:${SITE.email}`}
               class="rounded-xl border border-ink/20 bg-white/80 px-3 py-1.5 hover:bg-pop-yellow transition-colors"
             >
@@ -430,7 +424,7 @@ const pillars = [
   <CtaBand
     title="Hai un progetto da raccontarci?"
     description="Mandaci il link del tuo sito attuale o scrivici due righe: lo esamineremo con cura per darti indicazioni concrete su come migliorare presenza e contatti."
-    primary={{ label: 'Scrivici su WhatsApp', href: SITE.whatsappUrl, isExternal: true }}
+    primary={{ label: 'Scrivici via Email', href: SITE.emailUrl, isExternal: false }}
     secondary={{ label: 'Compila il modulo contatti breve', href: '/contact' }}
   />
 </Layout>

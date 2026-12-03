@@ -3,7 +3,6 @@ import CtaBand from '@/components/CtaBand.astro';
 import Icon from '@/components/Icon.astro';
 import Mascot from '@/components/Mascot.astro';
 import Layout from '@/layouts/Layout.astro';
-import { getProject } from '@/lib/content';
 import { SITE, basePath } from '@/lib/design';
 import { TERRITORI, getTerritorio } from '@/data/territori';
 
@@ -20,10 +19,6 @@ const territorio = Astro.props.territorio ?? getTerritorio(slug);
 if (!territorio) {
   Astro.response.status = 404;
 }
-
-const relatedProject = territorio?.relatedProjectSlug
-  ? await getProject(territorio.relatedProjectSlug)
-  : null;
 
 const otherTerritori = TERRITORI.filter((t) => t.slug !== slug);
 ---
@@ -92,12 +87,10 @@ const otherTerritori = TERRITORI.filter((t) => t.slug !== slug);
 
               <div class="mt-8 flex flex-wrap items-center gap-4">
                 <a
-                  href={SITE.whatsappUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="pop-btn bg-pop-green text-ink hover:bg-pop-green-hover text-sm px-6 py-3.5"
+                  href={SITE.emailUrl}
+                  class="pop-btn bg-pop-yellow text-ink hover:bg-pop-yellow/90 text-sm px-6 py-3.5"
                 >
-                  <Icon name="whatsapp" size={18} />
+                  <Icon name="mail" size={18} />
                   Parliamo del tuo progetto
                 </a>
                 <a
@@ -264,60 +257,6 @@ const otherTerritori = TERRITORI.filter((t) => t.slug !== slug);
         </div>
       </section>
 
-      <!-- Progetto correlato se presente -->
-      {relatedProject && (
-        <section class="px-[var(--page-gutter)] py-16 md:py-22 bg-paper border-b-2 border-ink">
-          <div class="mx-auto max-w-[1360px]">
-            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
-              <div>
-                <span class="pop-badge bg-pop-mint text-ink text-xs font-bold mb-3">
-                  Caso Studio Correlato
-                </span>
-                <h2 class="display-lg text-ink mt-2">
-                  Un esempio concreto dal territorio
-                </h2>
-              </div>
-              <a href={basePath(`/projects/${relatedProject.slug}`)} class="pop-btn bg-white text-ink text-xs px-5 py-2.5">
-                Leggi l'articolo completo
-                <Icon name="arrow-right" size={14} />
-              </a>
-            </div>
-
-            <div class="pop-card bg-canvas p-8 md:p-10 flex flex-col md:flex-row items-center gap-8">
-              {relatedProject.coverUrl && (
-                <div class="w-full md:w-1/2 overflow-hidden rounded-2xl border-2 border-ink shadow-pop">
-                  <img
-                    src={relatedProject.coverUrl}
-                    alt={relatedProject.title}
-                    width="600"
-                    height="400"
-                    class="w-full aspect-[16/10] object-cover"
-                  />
-                </div>
-              )}
-              <div class="w-full md:w-1/2">
-                <span class="pop-badge bg-white text-ink text-xs font-bold mb-2">
-                  {relatedProject.client}
-                </span>
-                <h3 class="display-md text-2xl font-bold text-ink mt-2">
-                  {relatedProject.title}
-                </h3>
-                <p class="mt-3 max-w-[60ch] text-[15px] leading-relaxed text-ink/80">
-                  {relatedProject.summary}
-                </p>
-                <div class="mt-6 flex flex-wrap gap-2">
-                  {(relatedProject.tags ?? []).map((tag) => (
-                    <span class="rounded bg-white px-2.5 py-1 font-mono text-xs font-bold text-ink border border-ink/20">
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-      )}
-
       <!-- Navigazione altri territori -->
       <section class="px-[var(--page-gutter)] py-14 bg-canvas">
         <div class="mx-auto max-w-[1360px]">
@@ -341,7 +280,7 @@ const otherTerritori = TERRITORI.filter((t) => t.slug !== slug);
       <CtaBand
         title={`Parliamo della tua attività a ${territorio.shortName}`}
         description="Hai un sito web che non genera contatti o una presenza online da riorganizzare? Scrivici: controlleremo la situazione tecnica e locale per darti indicazioni chiare e concrete."
-        primary={{ label: 'Scrivici su WhatsApp', href: SITE.whatsappUrl, isExternal: true }}
+        primary={{ label: 'Scrivici via Email', href: SITE.emailUrl, isExternal: false }}
         secondary={{ label: 'Compila il modulo rapido', href: basePath('/contact') }}
       />
     </Layout>

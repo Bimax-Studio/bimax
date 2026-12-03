@@ -2,17 +2,13 @@
 import AccessibilityBanner from '@/components/AccessibilityBanner.astro';
 import Icon from '@/components/Icon.astro';
 import Mascot from '@/components/Mascot.astro';
-import ProjectCard from '@/components/ProjectCard.astro';
 import ServiceCard from '@/components/ServiceCard.astro';
 import Layout from '@/layouts/Layout.astro';
-import { getProjects, getServices } from '@/lib/content';
+import { getServices } from '@/lib/content';
 import { SITE, basePath } from '@/lib/design';
 import { TERRITORI } from '@/data/territori';
 
-const [projects, services] = await Promise.all([getProjects(), getServices()]);
-
-const featured = projects.filter((project) => project.featured);
-const work = featured.length > 0 ? featured : projects.slice(0, 3);
+const services = await getServices();
 
 const guarantees = [
   {
@@ -175,13 +171,11 @@ const territoryStickers = [
           <!-- Bottoni Pop -->
           <div class="mt-8 flex flex-wrap items-center gap-4">
             <a
-              href={SITE.whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="pop-btn bg-pop-green text-ink hover:bg-pop-green-hover text-base px-7 py-4"
+              href={SITE.emailUrl}
+              class="pop-btn bg-pop-yellow text-ink hover:bg-pop-yellow/90 text-base px-7 py-4"
             >
-              <Icon name="whatsapp" size={20} />
-              Richiedi audit via WhatsApp
+              <Icon name="mail" size={20} />
+              Richiedi audit via Email
               <span class="text-xs font-mono opacity-80">(senza impegno)</span>
             </a>
 
@@ -486,12 +480,10 @@ const territoryStickers = [
         </div>
 
         <a
-          href={SITE.whatsappUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="pop-btn bg-pop-green text-ink hover:bg-pop-green-hover text-xs px-5 py-3 font-bold"
+          href={SITE.emailUrl}
+          class="pop-btn bg-pop-yellow text-ink hover:bg-pop-yellow/90 text-xs px-5 py-3 font-bold"
         >
-          <Icon name="whatsapp" size={16} />
+          <Icon name="mail" size={16} />
           Chiedici come funziona
         </a>
       </div>
@@ -542,57 +534,6 @@ const territoryStickers = [
   </section>
 
   <!-- ============================================================== -->
-  <!-- PROGETTI REALIZZATI SUL TERRITORIO                             -->
-  <!-- ============================================================== -->
-  <section
-    id="work"
-    class="border-b-2 border-ink bg-paper px-[var(--page-gutter)] py-20 md:py-28"
-  >
-    <div class="mx-auto max-w-[1360px]">
-      <div class="flex flex-col justify-between gap-6 md:flex-row md:items-end" data-reveal>
-        <div class="max-w-2xl">
-          <span class="pop-badge bg-pop-yellow text-ink -rotate-1 mb-4">
-            I lavori recenti
-          </span>
-          <h2 class="display-lg mt-3">
-            Progetti realizzati con cura e attenzione sul territorio
-          </h2>
-          <p class="mt-4 text-[16px] leading-relaxed text-ink/75">
-            I siti web che abbiamo realizzato per le aziende locali: pagine veloci da smartphone, scheda Google Maps a posto e canali diretti per farsi contattare.
-          </p>
-        </div>
-
-        <a href={basePath('/projects')} class="pop-btn bg-white text-ink text-xs px-5 py-3 hover:bg-pop-yellow">
-          Tutti i progetti
-          <Icon name="arrow-right" size={14} />
-        </a>
-      </div>
-
-      <div class="mt-14 grid gap-x-8 gap-y-14 md:grid-cols-12">
-        {
-          work.map((project, index) => (
-            <div
-              class:list={[
-                'md:col-span-6',
-                index === 1 && 'md:col-span-6 md:pt-8',
-                index === 2 && 'md:col-span-8 md:col-start-3',
-              ]}
-              data-reveal
-              style={`--reveal-delay: ${index * 70}ms`}
-            >
-              <ProjectCard
-                project={project}
-                index={index}
-                loading={index === 0 ? 'eager' : 'lazy'}
-              />
-            </div>
-          ))
-        }
-      </div>
-    </div>
-  </section>
-
-  <!-- ============================================================== -->
   <!-- 5. CHI SIAMO / APPROCCIO (PARTNER STRATEGICO PER PMI)          -->
   <!-- ============================================================== -->
   <section class="border-b-2 border-ink bg-pop-yellow-soft px-[var(--page-gutter)] py-20 md:py-28">
@@ -621,11 +562,11 @@ const territoryStickers = [
               <Icon name="arrow-right" size={14} />
             </a>
             <a
-              href={`tel:${SITE.phoneRaw}`}
+              href={SITE.emailUrl}
               class="pop-btn bg-white text-ink text-sm px-5 py-3.5 hover:bg-pop-yellow"
             >
-              <Icon name="phone" size={14} />
-              Chiamaci: {SITE.phone}
+              <Icon name="mail" size={14} />
+              Scrivici: {SITE.email}
             </a>
           </div>
         </div>
@@ -641,12 +582,10 @@ const territoryStickers = [
             </p>
             <div class="mt-4 pt-3 border-t border-black/10">
               <a
-                href={SITE.whatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                class="pop-btn bg-pop-green text-ink text-xs px-4 py-2 w-full font-bold"
+                href={SITE.emailUrl}
+                class="pop-btn bg-pop-yellow text-ink text-xs px-4 py-2 w-full font-bold"
               >
-                💬 Scrivici: facciamo due chiacchiere con un caffè
+                ✉️ Scrivici: facciamo due chiacchiere con un caffè
               </a>
             </div>
           </div>
@@ -677,13 +616,11 @@ const territoryStickers = [
 
           <div class="mt-8 flex flex-wrap items-center gap-4">
             <a
-              href={SITE.whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="pop-btn bg-pop-green text-ink hover:bg-pop-green-hover px-6 py-3.5 text-sm font-bold"
+              href={SITE.emailUrl}
+              class="pop-btn bg-pop-yellow text-ink hover:bg-pop-yellow/90 px-6 py-3.5 text-sm font-bold"
             >
-              <Icon name="whatsapp" size={18} />
-              Scrivici su WhatsApp
+              <Icon name="mail" size={18} />
+              Scrivici via Email
               <span class="text-xs opacity-90">(dialogo diretto)</span>
             </a>
             <a

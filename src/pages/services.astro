@@ -175,12 +175,10 @@ const serviceMascots = ['speedy', 'scout', 'whatsapp-buddy'] as const;
 
                   <div class="mt-8 flex flex-wrap items-center gap-3">
                     <a
-                      href={SITE.whatsappUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      class="pop-btn bg-pop-green text-ink hover:bg-pop-green-hover text-[13px] py-2.5 px-4 font-bold"
+                      href={SITE.emailUrl}
+                      class="pop-btn bg-pop-yellow text-ink hover:bg-pop-yellow/90 text-[13px] py-2.5 px-4 font-bold"
                     >
-                      <Icon name="whatsapp" size={16} />
+                      <Icon name="mail" size={16} />
                       Scrivici per questo servizio
                     </a>
                   </div>
@@ -228,7 +226,7 @@ const serviceMascots = ['speedy', 'scout', 'whatsapp-buddy'] as const;
   <CtaBand
     title="Hai un sito lento o che non genera contatti a Verona?"
     description="Inviaci il link del tuo sito web: verificheremo gratuitamente velocità da mobile, posizionamento su Google Maps e tracciamento contatti per dirti cosa sistemare."
-    primary={{ label: 'Scrivici su WhatsApp', href: SITE.whatsappUrl, isExternal: true }}
+    primary={{ label: 'Scrivici via Email', href: SITE.emailUrl, isExternal: false }}
     secondary={{ label: 'Compila il modulo contatti breve', href: '/contact' }}
   />
 </Layout>

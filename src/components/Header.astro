@@ -4,10 +4,9 @@ import { SITE, basePath } from '@/lib/design';
 const path = Astro.url.pathname;
 
 const links = [
-  { href: basePath('/projects'), label: 'Progetti', index: '01' },
-  { href: basePath('/services'), label: 'Servizi', index: '02' },
-  { href: basePath('/about'), label: 'Chi Siamo', index: '03' },
-  { href: basePath('/contact'), label: 'Contatti', index: '04' },
+  { href: basePath('/services'), label: 'Servizi', index: '01' },
+  { href: basePath('/about'), label: 'Chi Siamo', index: '02' },
+  { href: basePath('/contact'), label: 'Contatti', index: '03' },
 ];
 
 const isActive = (href) =>

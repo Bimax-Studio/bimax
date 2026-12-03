@@ -35,7 +35,7 @@ const isError = Astro.url.searchParams.get('error') === '1';
       </div>
 
       <div class="mt-4 grid gap-12 lg:grid-cols-12 lg:gap-14">
-        <!-- Colonna Sinistra: Info e WhatsApp Fast Lane -->
+        <!-- Colonna Sinistra: Info e Contatto Email -->
         <div class="lg:col-span-5">
           <h1 class="display-xl max-w-[15ch] text-balance text-ink">
             Parliamo del tuo <span class="bg-pop-yellow px-2 py-0.5 rounded-lg border-2 border-ink shadow-pop-sm">progetto</span>
@@ -45,16 +45,16 @@ const isError = Astro.url.searchParams.get('error') === '1';
             Hai già delle campagne attive o un sito che non porta contatti? Mandaci il link: controlleremo velocità, visibilità locale e tracciamenti per dirti con sincerità cosa sistemare.
           </p>
 
-          <!-- Box WhatsApp amichevole ed eccentrico -->
-          <div class="mt-8 pop-card bg-pop-mint-soft p-6 relative overflow-hidden">
+          <!-- Box Email amichevole -->
+          <div class="mt-8 pop-card bg-pop-yellow-soft p-6 relative overflow-hidden">
             <div class="flex items-start justify-between gap-4">
               <div class="flex items-center gap-3">
-                <span class="grid h-12 w-12 place-items-center rounded-2xl border-2 border-ink bg-pop-green text-ink shadow-pop-sm">
-                  <Icon name="whatsapp" size={24} />
+                <span class="grid h-12 w-12 place-items-center rounded-2xl border-2 border-ink bg-pop-yellow text-ink shadow-pop-sm">
+                  <Icon name="mail" size={24} />
                 </span>
                 <div>
                   <h2 class="font-display text-lg font-bold text-ink">
-                    Canale WhatsApp Rapido
+                    Canale Email Diretto
                   </h2>
                   <span class="inline-block mt-0.5 font-mono text-xs font-bold text-ink">
                     ⚡ Dialogo diretto con i referenti
@@ -63,46 +63,32 @@ const isError = Astro.url.searchParams.get('error') === '1';
               </div>
 
               <div class="shrink-0 -mt-2 -mr-1 hidden sm:block">
-                <Mascot name="whatsapp-buddy" size={70} />
+                <Mascot name="coder" size={70} />
               </div>
             </div>
 
             <p class="mt-4 text-[14px] leading-relaxed text-ink/80">
-              Puoi scriverci su WhatsApp anche solo per inviarci il link del tuo sito web attuale. Lo esamineremo con calma e ti risponderemo con un consiglio sincero e zero vendite aggressive.
+              Puoi scriverci via email anche solo per inviarci il link del tuo sito web attuale. Lo esamineremo con calma e ti risponderemo con un consiglio sincero e zero vendite aggressive.
             </p>
 
             <a
-              href={SITE.whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="pop-btn bg-pop-green text-ink hover:bg-pop-green-hover mt-5 w-full flex items-center justify-center gap-2 font-bold py-3 text-[15px]"
+              href={SITE.emailUrl}
+              class="pop-btn bg-ink text-white hover:bg-accent mt-5 w-full flex items-center justify-center gap-2 font-bold py-3 text-[15px]"
             >
-              <Icon name="whatsapp" size={19} />
-              Scrivici su WhatsApp
+              <Icon name="mail" size={19} />
+              Scrivici via Email
             </a>
           </div>
 
           <!-- Recapiti diretti in card pop (senza sede fisica fittizia) -->
           <div class="mt-8 grid gap-3 sm:grid-cols-2">
-            <div class="pop-card bg-white p-4">
-              <p class="font-mono text-xs uppercase tracking-[0.14em] text-ink/75 font-bold">
-                Telefono & WhatsApp
-              </p>
-              <a
-                href={`tel:${SITE.phoneRaw}`}
-                class="mt-1 inline-block font-display text-base font-bold text-ink hover:text-accent"
-              >
-                {SITE.phone}
-              </a>
-            </div>
-
-            <div class="pop-card bg-white p-4">
+            <div class="pop-card bg-white p-4 sm:col-span-2">
               <p class="font-mono text-xs uppercase tracking-[0.14em] text-ink/75 font-bold">
                 Email
               </p>
               <a
                 href={`mailto:${SITE.email}`}
-                class="mt-1 inline-block font-mono text-[13px] font-bold text-ink hover:text-accent truncate block"
+                class="mt-1 inline-block font-mono text-[14px] font-bold text-ink hover:text-accent"
               >
                 {SITE.email}
               </a>
@@ -154,16 +140,14 @@ const isError = Astro.url.searchParams.get('error') === '1';
                 Esamineremo velocità, visibilità e tracciamenti del tuo sito per ricontattarti con un'analisi chiara e senza filtri.
               </p>
               <div class="mt-4 pt-3 border-t border-ink/15 flex flex-wrap items-center gap-3">
-                <span class="text-xs text-ink/75 font-medium">Vuoi un riscontro immediato?</span>
+                <span class="text-xs text-ink/75 font-medium">Non si è aperto il client di posta?</span>
                 <a
-                  id="whatsapp-forward-btn"
-                  href={SITE.whatsappUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="pop-badge bg-pop-green text-ink text-xs font-bold hover:bg-pop-green-hover inline-flex items-center gap-1.5"
+                  id="email-forward-btn"
+                  href={SITE.emailUrl}
+                  class="pop-badge bg-pop-yellow text-ink text-xs font-bold hover:bg-pop-yellow/90 inline-flex items-center gap-1.5"
                 >
-                  <Icon name="whatsapp" size={13} />
-                  Apri la richiesta su WhatsApp
+                  <Icon name="mail" size={13} />
+                  Apri la richiesta via Email
                 </a>
               </div>
             </div>
@@ -269,10 +253,10 @@ const isError = Astro.url.searchParams.get('error') === '1';
               <button
                 type="submit"
                 id="submit-btn"
-                class="pop-btn bg-pop-green text-ink hover:bg-pop-green-hover w-full py-3.5 text-center font-bold text-[15px] mt-4 flex items-center justify-center gap-2 cursor-pointer shadow-pop-sm"
+                class="pop-btn bg-pop-yellow text-ink hover:bg-pop-yellow/90 w-full py-3.5 text-center font-bold text-[15px] mt-4 flex items-center justify-center gap-2 cursor-pointer shadow-pop-sm"
               >
-                <Icon name="whatsapp" size={18} />
-                Invia richiesta (apre WhatsApp diretto)
+                <Icon name="mail" size={18} />
+                Invia richiesta via Email
               </button>
 
               <div class="mt-4 flex flex-wrap items-center justify-between gap-2 text-ink/75 font-mono text-xs uppercase font-bold">
@@ -281,10 +265,10 @@ const isError = Astro.url.searchParams.get('error') === '1';
               </div>
             </form>
 
-            <script is:inline>
+            <script is:inline define:vars={{ contactEmail: SITE.email }}>
               const form = document.getElementById('contact-form');
               const successBanner = document.getElementById('form-success-banner');
-              const waBtn = document.getElementById('whatsapp-forward-btn');
+              const emailBtn = document.getElementById('email-forward-btn');
 
               if (form) {
                 form.addEventListener('submit', (e) => {
@@ -295,28 +279,23 @@ const isError = Astro.url.searchParams.get('error') === '1';
                   const site = fd.get('site') || '';
                   const msg = fd.get('message') || '';
 
-                  const waText = encodeURIComponent(
-                    `Ciao BIMAX! Sono ${name} (${email}). Richiedo un'analisi per il sito: ${site || 'da concordare'}.\nNote: ${msg || 'Vorrei un parere sulla nostra presenza online.'}`
+                  const subject = encodeURIComponent(`Richiesta audit BIMAX - ${name}`);
+                  const body = encodeURIComponent(
+                    `Ciao BIMAX!\nSono ${name} (${email}).\nRichiedo un'analisi per il sito: ${site || 'da concordare'}.\nNote: ${msg || 'Vorrei un parere sulla nostra presenza online.'}`
                   );
-                  const waUrl = `https://wa.me/393407189573?text=${waText}`;
+                  const mailtoUrl = `mailto:${contactEmail}?subject=${subject}&body=${body}`;
 
-                  // Aggiorna link whatsapp di fallback nel banner
-                  if (waBtn) {
-                    waBtn.href = waUrl;
+                  if (emailBtn) {
+                    emailBtn.href = mailtoUrl;
                   }
 
-                  // Mostra banner di successo e nascondi form
                   if (successBanner) {
                     form.classList.add('hidden');
                     successBanner.classList.remove('hidden');
                     successBanner.scrollIntoView({ behavior: 'smooth', block: 'center' });
                   }
 
-                  // Apre direttamente WhatsApp per inviare la richiesta
-                  const opened = window.open(waUrl, '_blank');
-                  if (!opened || opened.closed || typeof opened.closed === 'undefined') {
-                    window.location.href = waUrl;
-                  }
+                  window.location.href = mailtoUrl;
                 });
               }
             </script>

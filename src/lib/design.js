@@ -63,12 +63,8 @@ export const SITE = {
   description:
     'Sviluppiamo siti web snelli, curiamo la presenza locale su Google e colleghiamo i contatti diretti per trasformare le visite in chiamate e richieste reali.',
   email: 'info@bimax.studio',
-  phone: '+39 340 718 9573',
-  phoneRaw: '+393407189573',
-  whatsapp: '+39 340 718 9573',
-  whatsappRaw: '393407189573',
-  whatsappUrl:
-    'https://wa.me/393407189573?text=Ciao%20BIMAX%2C%20vorrei%20informazioni%20per%20la%20mia%20attivit%C3%A0.',
+  emailUrl:
+  'mailto:info@bimax.studio?subject=Informazioni%20per%20la%20mia%20attivit%C3%A0',
   city: 'Verona e provincia, Italia',
   province: 'Verona e provincia',
   address: 'Verona e provincia (operativi da remoto e sul territorio)',
@@ -105,7 +101,6 @@ export const SITE = {
   ],
   socials: [
     { label: 'LinkedIn', href: 'https://linkedin.com' },
-    { label: 'WhatsApp', href: 'https://wa.me/393407189573' },
     { label: 'Google Maps', href: 'https://maps.google.com' },
   ],
 };

@@ -1,0 +1,9 @@
+services:
+  bimax:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: bimax
+    restart: unless-stopped
+    ports:
+      - "8092:80"

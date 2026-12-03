@@ -6,7 +6,7 @@ import { SITE, basePath } from '@/lib/design';
 const {
   title = 'Parliamo del tuo progetto a Verona',
   description = 'Hai già delle campagne attive o un sito che non porta contatti? Mandaci il link: controlleremo velocità, visibilità locale e tracciamenti per dirti esattamente cosa sistemare.',
-  primary = { label: 'Scrivici su WhatsApp', href: SITE.whatsappUrl, isExternal: true },
+  primary = { label: 'Scrivici via Email', href: SITE.emailUrl, isExternal: false },
   secondary = { label: 'Compila il modulo contatti breve', href: basePath('/contact') },
 } = Astro.props;
 ---
@@ -61,9 +61,9 @@ const {
             href={primary.href}
             target={primary.isExternal ? '_blank' : undefined}
             rel={primary.isExternal ? 'noopener noreferrer' : undefined}
-            class="pop-btn bg-pop-green text-ink hover:bg-pop-green-hover text-center w-full flex items-center justify-center gap-2 text-[15px]"
+            class="pop-btn bg-ink text-white hover:bg-accent text-center w-full flex items-center justify-center gap-2 text-[15px]"
           >
-            <Icon name="whatsapp" size={19} />
+            <Icon name="mail" size={19} />
             {primary.label}
           </a>
           <a
